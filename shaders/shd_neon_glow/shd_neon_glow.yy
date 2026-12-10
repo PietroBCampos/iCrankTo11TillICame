@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_neon_glow",
+  "name":"shd_neon_glow",
+  "parent":{
+    "name":"MeHATESshaders",
+    "path":"folders/MeHATESshaders.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

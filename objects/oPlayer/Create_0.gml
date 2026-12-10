@@ -1,0 +1,34 @@
+move_speed = 4.5;
+aim_dir = 0;
+facing_sign = 1;
+guitar_angle = 0;
+player_scale = 0.28;
+guitar_scale = 0.26;
+anim_time = 0;
+sq_x = 1.0;
+sq_y = 1.0;
+riff_squash = 0.0;
+fire_cooldown = 0;
+dash_cooldown = 0;
+dash_timer = 0;
+dash_dir = 0;
+base_bullet_spd = 12;
+base_bullet_dmg = 10;
+last_tier = 1;
+riff_flash_alpha = 0;
+fx_shot_counter = 0;
+
+//SMOKING (yay)
+blowout_ps = part_system_create();
+part_system_depth(blowout_ps, depth - 1);
+blowout_pt_smoke  = part_type_create();
+part_type_shape(blowout_pt_smoke, pt_shape_smoke);
+part_type_size(blowout_pt_smoke, 0.25, 0.65, 0.02, 0);
+part_type_scale(blowout_pt_smoke, 1.0, 1.0);
+part_type_color2(blowout_pt_smoke, make_color_rgb(130, 130, 145), make_color_rgb(65, 65, 78));
+part_type_alpha3(blowout_pt_smoke, 0.55, 0.30, 0.0);
+part_type_speed(blowout_pt_smoke, 0.4, 1.6, -0.02, 0);
+part_type_direction(blowout_pt_smoke, 0, 360, 0, 15);
+part_type_gravity(blowout_pt_smoke, 0.02, 90);
+part_type_life(blowout_pt_smoke, 22, 42);
+blowout_emit_timer = 0;

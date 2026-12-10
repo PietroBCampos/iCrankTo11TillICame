@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_amp_crt",
+  "name":"shd_amp_crt",
+  "parent":{
+    "name":"MeHATESshaders",
+    "path":"folders/MeHATESshaders.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

@@ -1,0 +1,10 @@
+spawn_enabled = true;
+spawn_interval = 2.2;
+min_interval = 0.65;
+spawn_timer = 1.0;
+safe_radius = 220;
+edge_margin = 48;
+max_active_enemies = 18;
+wave_number = 1;
+spawns_in_wave = 0;
+wave_quota = 8;

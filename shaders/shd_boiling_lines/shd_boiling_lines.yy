@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_boiling_lines",
+  "name":"shd_boiling_lines",
+  "parent":{
+    "name":"MeHATESshaders",
+    "path":"folders/MeHATESshaders.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

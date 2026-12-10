@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_overdrive_flash",
+  "name":"shd_overdrive_flash",
+  "parent":{
+    "name":"MeHATESshaders",
+    "path":"folders/MeHATESshaders.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}
