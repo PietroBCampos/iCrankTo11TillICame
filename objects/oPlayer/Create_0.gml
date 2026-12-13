@@ -18,6 +18,14 @@ last_tier = 1;
 riff_flash_alpha = 0;
 fx_shot_counter = 0;
 
+hp_max = 100;
+hp = hp_max;
+invuln_timer = 0.0;
+invuln_dur = 0.55;
+hurt_flash = 0.0;
+kb_vx = 0;
+kb_vy = 0;
+
 //SMOKING (yay)
 blowout_ps = part_system_create();
 part_system_depth(blowout_ps, depth - 1);

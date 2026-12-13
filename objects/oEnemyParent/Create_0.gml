@@ -2,8 +2,11 @@ hp = 40;
 max_hp = 40;
 move_speed = 1.8;
 contact_damage = 1;
+contact_kb = 0.5;
 dial_reward = 0.14;
 score_value = 100;
+hit_delay = 0.0;
+hit_pending = false;
 
 //visual
 enemy_scale = 0.16;

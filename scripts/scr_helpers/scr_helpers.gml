@@ -42,3 +42,20 @@ function enemy_draw_part(_spr, _subimg, _ox, _oy, _ang, _extra_sx, _extra_sy, _c
 		gpu_set_blendmode(bm_normal);
 	}
 }
+
+//helper for player damage (IM RUNNING OUT OF TIME BRO)
+function player_take_damage(_dmg, _src_x, _src_y, _kb_force) {
+	if (invuln_timer > 0 || hp <= 0) return;
+
+	hp = max(0, hp - _dmg);
+	invuln_timer = invuln_dur;
+	hurt_flash = 0.12;
+
+	var _dir = point_direction(_src_x, _src_y, x, y);
+	kb_vx = lengthdir_x(_kb_force, _dir);
+	kb_vy = lengthdir_y(_kb_force, _dir);
+
+	if (hp <= 0) {
+		room_restart();
+	}
+}

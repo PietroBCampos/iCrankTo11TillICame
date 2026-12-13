@@ -109,6 +109,6 @@ if (menu_state != "MAIN") {
         }
     } else if (menu_state == "SETLIST") {
         draw_text_transformed_color(_ox, _oy, "SETLIST", 2.0, 2.0, 0, _cyan, _cyan, _pink, _pink, 1);
-        draw_text_transformed_color(_ox, _oy + 70, "> TRACK 01: ALLEYWAY RIOT\n\n[BACK / B]", 1.4, 1.4, 0, c_white, c_white, c_white, c_white, 1);
+        draw_text_transformed_color(_ox, _oy + 70, "> TRACK 01: ABBEY ROAD\n\n[BACK / B]", 1.4, 1.4, 0, c_white, c_white, c_white, c_white, 1);
     }
 }

@@ -9,6 +9,9 @@ if (dash_cooldown > 0) dash_cooldown = max(0, dash_cooldown - _dt);
 if (riff_flash_alpha > 0) riff_flash_alpha = max(0, riff_flash_alpha - 0.08);
 if (riff_squash > 0) riff_squash = max(0, riff_squash - _dt * 5.0);
 
+if (invuln_timer > 0) invuln_timer = max(0, invuln_timer - _dt);
+if (hurt_flash > 0) hurt_flash = max(0, hurt_flash - _dt);
+
 //sprites
 var _spr_ring = sFXRingWave;
 var _spr_arrow = sFXStaffArrow;
@@ -102,6 +105,30 @@ if (dash_timer > 0) {
     x += lengthdir_x(_spd * _len, _move_dir);
     y += lengthdir_y(_spd * _len, _move_dir);
 }
+
+x += kb_vx;
+y += kb_vy;
+kb_vx *= 0.82;
+kb_vy *= 0.82;
+
+//colision
+if (place_meeting(x + kb_vx, y, oWall)) {
+	var _sx = sign(kb_vx);
+	while (!place_meeting(x + _sx, y, oWall) && _sx != 0) {
+		x += _sx;
+	}
+	kb_vx = 0;
+}
+x += kb_vx;
+
+if (place_meeting(x, y + kb_vy, oWall)) {
+	var _sy = sign(kb_vy);
+	while (!place_meeting(x, y + _sy, oWall) && _sy != 0) {
+		y += _sy;
+	}
+	kb_vy = 0;
+}
+y += kb_vy;
 
 //nuh uh, you aint leaving
 x = clamp(x, 24, room_width - 24);

@@ -8,3 +8,4 @@ enemy_scale =  0.065;
 dial_reward = 0.2;
 score_value = 175;
 whip_cd = 2.0;
+contact_damage = 15;

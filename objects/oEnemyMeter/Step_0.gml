@@ -18,10 +18,22 @@ if (is_moving) {
 whip_cd -= _dt;
 
 // close enuff, whip whippity whip
-if (_dist <= 230 && whip_cd <= 0) {
-    attack_anim = 1.0;
-    whip_cd = 2.4;
+if (_dist <= 230 && whip_cd <= 0 && !hit_pending) {
+	attack_anim = 1.0;
+	whip_cd = 2.4;
+	hit_delay = 0.24;
+	hit_pending = true;
 }
-
+if (hit_pending) {
+	hit_delay -= _dt;
+	if (hit_delay <= 0) {
+		hit_pending = false;
+		if (point_distance(x, y, oPlayer.x, oPlayer.y) <= 245) {
+			with (oPlayer) {
+				player_take_damage(other.contact_damage, other.x, other.y, other.contact_kb);
+			}
+		}
+	}
+}
 //turn
 if (abs(dcos(_dir)) > 0.1) facing_sign = (dcos(_dir) >= 0) ? 1 : -1;
