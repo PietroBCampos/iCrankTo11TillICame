@@ -6,7 +6,7 @@ if (life <= 0 || x < -64 || x > room_width + 64 || y < -64 || y > room_height + 
 }
 
 //deal damage to enemy
-var _hit = collision_line(xprevious, yprevious, x, y, oEnemyBat, false, true);
+var _hit = collision_line(xprevious, yprevious, x, y, oEnemyParent, false, true);
 if (_hit != noone) {
     _hit.hp -= damage;
     _hit.hit_flash = 6;

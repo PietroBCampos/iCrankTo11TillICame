@@ -1,30 +1,15 @@
-//hit animation
-if (hit_flash > 0) hit_flash--;
-if (hit_squash > 0) hit_squash = max(0, hit_squash - 0.07);
-flap_phase += 0.08;
+event_inherited();
 
-var _facing = 1;
-
-//follow player
+//where player?
+var _dist = point_distance(x, y, oPlayer.x, oPlayer.y);
 var _dir = point_direction(x, y, oPlayer.x, oPlayer.y);
-x += lengthdir_x(move_spd, _dir);
-y += lengthdir_y(move_spd, _dir);
-if (abs(dcos(_dir)) > 0.1) {
-    _facing = (dcos(_dir) >= 0) ? 1 : -1;
+
+//found him, moving to him
+is_moving = (_dist > 45);
+if (is_moving) {
+    x += lengthdir_x(move_speed, _dir);
+    y += lengthdir_y(move_speed, _dir);
 }
-
-x += kb_x;
-y += kb_y;
-kb_x *= 0.8;
-kb_y *= 0.8;
-
-//change direction depending on where the player is at
-image_xscale = enemy_scale * _facing;
-image_yscale = enemy_scale;
-image_angle = 0;
-
-//feeds dial and DIES!!!
-if (hp <= 0) {
-    dial_add(0.45);
-    instance_destroy();
-}
+//close enough, bat bat bat
+if (_dist < 75 && attack_anim <= 0) attack_anim = 1.0;
+if (abs(dcos(_dir)) > 0.1) facing_sign = (dcos(_dir) >= 0) ? 1 : -1;

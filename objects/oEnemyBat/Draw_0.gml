@@ -1,25 +1,17 @@
-var _facing = (image_xscale < 0) ? -1 : 1;
-var _flap_s = sin(flap_phase) * 0.018;
-var _sx = enemy_scale * _facing * (1.0 + _flap_s + (hit_squash * 0.05));
-var _sy = enemy_scale * (1.0 - _flap_s - (hit_squash * 0.04));
-var _bob = cos(flap_phase) * 0.7;
-
-var _prev_filter = gpu_get_texfilter();
+//yeah save that filter
+var _prev = gpu_get_texfilter();
+//yes filter those textures mate
 gpu_set_texfilter(true);
 
-var _boil_on = shader_set_boiling(sprite_index, image_index, 6.0, 0.8, 1.0, 1.0, 96.0, 96.0);
+//set vars
+var _bob = sin(anim_phase) * 2;
+var _tilt = cos(anim_phase) * 2;
+var _swing = (attack_anim > 0) ? lerp(-75, 35, sin(attack_anim * pi)) : sin(anim_phase) * 6;
 
-draw_sprite_ext(
-    sprite_index,
-    image_index,
-    x,
-    y + _bob,
-    _sx,
-    _sy,
-    0,
-    (hit_flash > 0) ? c_red : c_white,
-    1.0
-);
+// hand, body, bat
+enemy_draw_part(sBatBody, 0, 0, _bob, _tilt, 1, 1);
+enemy_draw_part(sBatHand, 0, -18,  -6 - _bob, -_tilt * 2, 1, 1);
+enemy_draw_part(sBatWeapon, 0, 18, -6 + _bob, _swing, 1, 1);
 
-if (_boil_on) shader_reset();
-gpu_set_texfilter(_prev_filter);
+//restore that filter bruv
+gpu_set_texfilter(_prev);

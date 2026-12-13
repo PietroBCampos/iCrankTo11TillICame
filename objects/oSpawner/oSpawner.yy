@@ -9,8 +9,8 @@
   "name":"oSpawner",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Map Building",
+    "path":"folders/Objects/Map Building.yy",
   },
   "parentObjectId":null,
   "persistent":false,

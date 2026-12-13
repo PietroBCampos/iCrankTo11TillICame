@@ -10,10 +10,13 @@
   "name":"oEnemyBat",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Enemies",
+    "path":"folders/Objects/Enemies.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"oEnemyParent",
+    "path":"objects/oEnemyParent/oEnemyParent.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -31,10 +34,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":{
-    "name":"sEnemyBat",
-    "path":"sprites/sEnemyBat/sEnemyBat.yy",
+  "spriteId":null,
+  "spriteMaskId":{
+    "name":"sBatBody",
+    "path":"sprites/sBatBody/sBatBody.yy",
   },
-  "spriteMaskId":null,
   "visible":true,
 }

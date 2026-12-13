@@ -10,8 +10,8 @@
   "name":"oSonicFX",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Internal",
+    "path":"folders/Objects/Internal.yy",
   },
   "parentObjectId":null,
   "persistent":false,

@@ -14,6 +14,7 @@ var _spr_ring = sFXRingWave;
 var _spr_arrow = sFXStaffArrow;
 var _spr_crescent = sFXCrescentRiff;
 var _spr_note = sFXNoteWave;
+var _spr_dashfx = sFXDash;
 
 //yum, i too, love blowing =P~
 var _triggered_blowout = _d.just_triggered_blowout;
@@ -83,7 +84,7 @@ if ((keyboard_check_pressed(vk_shift) || mouse_check_button_pressed(mb_right)) &
     if (rhythm_check_beat(115, true)) {
         dial_add(0.4);
         riff_flash_alpha = 0.7;
-        spawn_sonic_fx(x, y, _spr_ring, random(360), 1.6, 14, [0.15, 0.95, 1.0, 1.0], 1.2);
+        spawn_sonic_fx(x, y, _spr_dashfx, aim_dir, 0.8, 14, [0.15, 0.95, 1.0, 1.0], 3);
     }
 }
 
@@ -179,35 +180,35 @@ if (_wants_fire && !global.is_blowout && fire_cooldown <= 0) {
     switch (_tier) {
         case 1:
             _fire_rate_frames = 15;
-            player_spawn_bullet(aim_dir, base_bullet_spd, base_bullet_dmg * _dmg_mult, _is_perfect_riff);
+            player_spawn_bullet(aim_dir, base_bullet_spd, base_bullet_dmg * _dmg_mult, _is_perfect_riff, 0.8);
             break;
 
         case 2:
             _fire_rate_frames = 12;
-            player_spawn_bullet(aim_dir - 6, base_bullet_spd * 1.05, base_bullet_dmg * 1.15 * _dmg_mult, _is_perfect_riff);
-            player_spawn_bullet(aim_dir + 6, base_bullet_spd * 1.05, base_bullet_dmg * 1.15 * _dmg_mult, _is_perfect_riff);
+            player_spawn_bullet(aim_dir - 6, base_bullet_spd * 1.05, base_bullet_dmg * 1.15 * _dmg_mult, _is_perfect_riff, 0.8);
+            player_spawn_bullet(aim_dir + 6, base_bullet_spd * 1.05, base_bullet_dmg * 1.15 * _dmg_mult, _is_perfect_riff, 0.8);
             break;
 
         case 3:
             _fire_rate_frames = 10;
-            player_spawn_bullet(aim_dir,      base_bullet_spd * 1.15, base_bullet_dmg * 1.35 * _dmg_mult, _is_perfect_riff);
-            player_spawn_bullet(aim_dir - 11, base_bullet_spd * 1.10, base_bullet_dmg * 1.20 * _dmg_mult, _is_perfect_riff);
-            player_spawn_bullet(aim_dir + 11, base_bullet_spd * 1.10, base_bullet_dmg * 1.20 * _dmg_mult, _is_perfect_riff);
+            player_spawn_bullet(aim_dir,      base_bullet_spd * 1.15, base_bullet_dmg * 1.35 * _dmg_mult, _is_perfect_riff, 0.8);
+            player_spawn_bullet(aim_dir - 11, base_bullet_spd * 1.10, base_bullet_dmg * 1.20 * _dmg_mult, _is_perfect_riff, 0.8);
+            player_spawn_bullet(aim_dir + 11, base_bullet_spd * 1.10, base_bullet_dmg * 1.20 * _dmg_mult, _is_perfect_riff, 0.8);
             break;
 
         case 4:
             _fire_rate_frames = 8;
             for (var _i = -2; _i <= 2; _i++) {
-                player_spawn_bullet(aim_dir + (_i * 9), base_bullet_spd * 1.2, base_bullet_dmg * 1.45 * _dmg_mult, _is_perfect_riff);
+                player_spawn_bullet(aim_dir + (_i * 9), base_bullet_spd * 1.2, base_bullet_dmg * 1.45 * _dmg_mult, _is_perfect_riff, 0.8);
             }
             break;
 
         case 5:
             _fire_rate_frames = 6;
             var _jitter = random_range(-4, 4);
-            player_spawn_bullet(aim_dir + _jitter,      base_bullet_spd * 1.35, base_bullet_dmg * 1.8 * _dmg_mult, true);
-            player_spawn_bullet(aim_dir - 14 + _jitter, base_bullet_spd * 1.25, base_bullet_dmg * 1.5 * _dmg_mult, true);
-            player_spawn_bullet(aim_dir + 14 + _jitter, base_bullet_spd * 1.25, base_bullet_dmg * 1.5 * _dmg_mult, true);
+            player_spawn_bullet(aim_dir + _jitter,      base_bullet_spd * 1.35, base_bullet_dmg * 1.8 * _dmg_mult, true, 0.8);
+            player_spawn_bullet(aim_dir - 14 + _jitter, base_bullet_spd * 1.25, base_bullet_dmg * 1.5 * _dmg_mult, true, 0.8);
+            player_spawn_bullet(aim_dir + 14 + _jitter, base_bullet_spd * 1.25, base_bullet_dmg * 1.5 * _dmg_mult, true, 0.8);
             break;
     }
 	//yes i also have my cool down (i love knowing prtuguese)
